@@ -1,0 +1,86 @@
+nonprofit/
+    ├── index.php
+    ├── about.php
+    ├── impact.php
+    ├── support.php
+    ├── config/db.php
+    ├── includes/header.php · footer.php
+    ├── assets/css/style.css · js/main.js · images/
+    ├── api/submit_donation.php
+    └── database/schema.sql
+
+File - Purpose
+    index.phpHome — hero, live DB stats, featured campaigns, CTA
+    about.phpAbout — story, mission/vision cards, milestone timeline, contact
+    impact.phpImpact — filterable campaigns, mission reports, testimonials
+    support.phpDonate — bank/Easypaisa details, AJAX donation form
+    includes/header.php - Shared navbar with topbar (email, phone, social icons)
+    includes/footer.php - Shared footer with links, social, contact
+    config/db.php - PDO singleton connection — edit DB credentials here
+    api/submit_donation.php - Donation form handler — validates, sanitizes, inserts
+    assets/css/style.css - Full design system (CSS variables, all components)
+    assets/js/main.js - Scroll reveal, animated counters, progress bars, AJAX
+    database/schema.sql - All 3 tables + seeded campaigns, reports, donations
+    README.md - Full setup guide
+
+Database: hopeforward_db
+    Table 1: donations
+        What it stores: Every donation form submission from the Support page.
+        id | donor_name | phone | email | amount | message | donation_date
+        When is data stored?
+        When a visitor fills the donation form on support.php and clicks 
+        "Submit Donation Record". The form sends the data via AJAX to 
+        api/submit_donation.php which validates and inserts one new row.
+        When is data retrieved?
+        Currently only in index.php — this one line counts unique donors 
+        for the CTA section:
+        $donorCount = $pdo->query("SELECT COUNT(DISTINCT phone) FROM donations")->fetchColumn();
+        What is NOT retrieved yet: 
+        Individual donation records, total donations amount, donor names. 
+        These are stored but not displayed anywhere — ready for a future 
+        admin panel or AI transparency assistant.
+    Table 2: campaigns  
+        What it stores: Every welfare campaign/cause the organization runs.
+        id | title | description | goal_amount | amount_collected | people_helped | status | cover_image | created_at
+        When is data stored?
+        Only manually — directly through phpMyAdmin. There is no public 
+        form to add campaigns. The schema.sql seeds 5 campaigns when you 
+        first import it:
+            Winter Food Drive
+            Clean Water Initiative
+            Back to School Program
+            Emergency Flood Relief
+            Orphan Support Fund
+        When is data retrieved?
+        Page - Query - What it displays
+        index.php - All active campaigns - Stats: total raised, total people helped, total campaigns
+        index.php - SUM / COUNT totals - Hero animated counters, CTA donor count
+        impact.php - All campaigns - Full campaign grid with filter (Active / Completed)
+    Table 3: impact_reports
+        What it stores: Detailed mission reports linked to a campaign.
+        id | campaign_id | report_title | report_description | image_path | created_at
+        campaign_id is a foreign key — it links each report back to its campaign in the campaigns table.
+        When is data stored?
+        Only manually through phpMyAdmin. The schema.sql seeds 3 example 
+        reports.
+        When is data retrieved?
+        Only on impact.php:
+        SELECT ir.*, c.title AS campaign_title
+        FROM impact_reports ir
+        LEFT JOIN campaigns c ON c.id = ir.campaign_id
+        This JOIN pulls the report details AND the campaign name in one query. Displayed as the Mission Reports cards on the Impact page.
+
+
+Admin Portal Files:
+    File - Purpose
+    admin/login.php - Login page with rate limiting (5 attempts max)
+    admin/logout.php - Destroys session and redirects
+    admin/index.php - Dashboard — live stats, recent donations, campaigns overview
+    admin/donations.php - Full donations table with search, pagination, delete
+    admin/campaigns.php - Campaigns list with edit/delete
+    admin/campaign_form.php - Add & edit campaigns with live progress preview
+    admin/reports.php - Impact reports list with edit/delete
+    admin/report_form.php - Add & edit reports linked to campaigns
+    admin/api/delete_*.php - Secure delete handlers for all three tables
+    config/admin.php - Single account credentials (bcrypt hashed)
+    admin/generate_hash.php - One-time tool to change your password
