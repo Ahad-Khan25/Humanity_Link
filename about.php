@@ -31,13 +31,13 @@ include 'includes/header.php';
                 <h2 class="section-title">Who We Are</h2>
                 <div class="divider"></div>
                 <p style="color:var(--text-muted);line-height:1.85;margin-bottom:1rem;">
-                    HopeForward was established in 2018 in Peshawar by a group of young professionals and volunteers who witnessed firsthand the suffering of underprivileged families in KPK. What started as a small neighborhood food drive has grown into a structured nonprofit organization running multiple welfare campaigns across the province.
+                    HumanityLink was established in 2026 in Wah Cantt by SP24-BSE batch from COMSATS Universiry Wah Campus. What started as a university society project now works in Wah Cantt, Rawalpindi and Islamabad and supports anyone in need. With plans to expand this initiative across Pakistan, we are committed to reaching every corner of the country where help is needed.
                 </p>
                 <p style="color:var(--text-muted);line-height:1.85;margin-bottom:1rem;">
                     We operate on a principle of radical transparency — every donation is tracked, every mission is documented, and our impact reports are publicly shared. We believe the people who give deserve to see exactly where their generosity goes.
                 </p>
                 <p style="color:var(--text-muted);line-height:1.85;">
-                    Our team includes social workers, healthcare volunteers, engineers who design water systems, and educators who run learning programs. United by a single purpose: <strong style="color:var(--navy-900);">no one should be left behind.</strong>
+                    Our team includes social workers, healthcare volunteers, and educators who run learning programs. United by a single purpose: <strong style="color:var(--navy-900);">no one should be left behind.</strong>
                 </p>
             </div>
             <div class="col-lg-6 reveal">
@@ -72,7 +72,7 @@ include 'includes/header.php';
                     </div>
                     <h3 style="color:var(--white);font-size:1.5rem;margin-bottom:1rem;">Our Mission</h3>
                     <p style="color:rgba(255,255,255,.65);line-height:1.8;margin:0;">
-                        To provide immediate and sustainable relief to underprivileged families and communities in Pakistan through food assistance, clean water access, educational support, and emergency disaster response — with full transparency and accountability to our donors and beneficiaries.
+                        To provide immediate and sustainable relief to underprivileged families and communities in Pakistan through food assistance, healthcare support, educational support, and emergency need projects — with full transparency and accountability to our donors and beneficiaries.
                     </p>
                 </div>
             </div>
@@ -101,20 +101,20 @@ include 'includes/header.php';
                 <h2 class="section-title">How It All<br>Started</h2>
                 <div class="divider"></div>
                 <p style="color:var(--text-muted);line-height:1.8;">
-                    In the winter of 2018, our founder witnessed a family eating stale bread in the bitter cold outside a Peshawar market. That moment sparked a conviction that led to our first food drive — feeding 87 families in one afternoon. We never stopped.
+                    May 2026 where one idea, one desire to do something good, to give back to the commuity and to make a difference in the lives of those who are less fortunate, sparked the creation of HumanityLink. What began as a small group of university students coming together to help one soul at a time now helps people in 3 cities and has plans to expand across Pakistan. Our journey is a testament to the power of collective action and the belief that even the smallest efforts can create ripples of change in the world.
                 </p>
             </div>
             <div class="col-lg-7 reveal">
                 <div class="timeline">
                     <?php
                     $milestones = [
-                        ['2018', 'Foundation', 'HopeForward is founded. First food drive feeds 87 families in Peshawar.'],
-                        ['2019', 'Expanding Reach', 'Distribution drives extended to Nowshera and Charsadda. 500+ families supported.'],
-                        ['2020', 'COVID Response', 'Emergency ration packs distributed to 2,000+ families during the pandemic lockdown.'],
-                        ['2021', 'Clean Water Initiative', 'First water pump installed in Village Lachhi, Swabi — serving 600 residents.'],
-                        ['2022', 'Education Program', 'Back-to-School drive equips 860 children with school supplies and uniforms.'],
-                        ['2023', 'Flood Relief', 'Rapid-response team deployed for 5,200 flood-affected families within 24 hours.'],
-                        ['2024', 'Orphan Support Fund', 'Monthly stipend and nutrition program launched for 320 orphaned children.'],
+                        ['2026', 'Foundation', 'HumanityLink is founded.'],
+                        // ['2019', 'Expanding Reach', 'Distribution drives extended to Nowshera and Charsadda. 500+ families supported.'],
+                        // ['2020', 'COVID Response', 'Emergency ration packs distributed to 2,000+ families during the pandemic lockdown.'],
+                        // ['2021', 'Clean Water Initiative', 'First water pump installed in Village Lachhi, Swabi — serving 600 residents.'],
+                        // ['2022', 'Education Program', 'Back-to-School drive equips 860 children with school supplies and uniforms.'],
+                        // ['2023', 'Flood Relief', 'Rapid-response team deployed for 5,200 flood-affected families within 24 hours.'],
+                        // ['2024', 'Orphan Support Fund', 'Monthly stipend and nutrition program launched for 320 orphaned children.'],
                     ];
                     foreach ($milestones as $m):
                     ?>
