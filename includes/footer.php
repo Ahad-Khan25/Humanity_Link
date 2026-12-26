@@ -56,9 +56,9 @@
                     <h6 class="footer-heading">Contact Us</h6>
                     <ul class="footer-contact">
                         <li><i class="bi bi-geo-alt-fill"></i> Wah Cantt, Punjab, Pakistan</li>
-                        <li><i class="bi bi-telephone-fill"></i> <a href="tel:+923285134592">+92 328 5134592</a></li>
+                        <li><i class="bi bi-telephone-fill"></i> <a href="tel:+92-91-0000000">+92-91-0000000</a></li>
                         <li><i class="bi bi-envelope-fill"></i> <a href="mailto:humanitylink@gmail.com">humanitylink@gmail.com</a></li>
-                        <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/923285134592" target="_blank">Chat on WhatsApp</a></li>
+                        <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/+92-91-0000000" target="_blank">Chat on WhatsApp</a></li>
                     </ul>
                 </div>
 
